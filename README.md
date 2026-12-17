@@ -13,7 +13,7 @@
 [![Status](https://img.shields.io/badge/Status-Architectural%20Investigation-blue)]()
 [![Version](https://img.shields.io/badge/Version-1.0.0-green)]()
 [![Phase](https://img.shields.io/badge/Phase-4%20(Undetermined)-amber)]()
-[![Website](https://img.shields.io/badge/Website-aetheraudit.netlify.app-green)](https://aetheraudit.netlify.app)
+[![Website](https://img.shields.io/badge/Website-gitdeeper15.github.io%2Faetheraudit-green)](https://gitdeeper15.github.io/aetheraudit/)
 
 ---
 
@@ -324,7 +324,8 @@ Interdisciplinary AI Researcher, Ronin Institute / Rite of Renaissance
 | GitLab | [gitlab.com/gitdeeper15/aetheraudit](https://gitlab.com/gitdeeper15/aetheraudit) |
 | Codeberg | [codeberg.org/gitdeeper15/aetheraudit](https://codeberg.org/gitdeeper15/aetheraudit) |
 | Bitbucket | [bitbucket.org/gitdeeper15/aetheraudit](https://bitbucket.org/gitdeeper15/aetheraudit) |
-| Website | [aetheraudit.netlify.app](https://aetheraudit.netlify.app) |
+| Website (primary) | [gitdeeper15.github.io/aetheraudit](https://gitdeeper15.github.io/aetheraudit/) |
+| Website (backup) | [aetheraudit.netlify.app](https://aetheraudit.netlify.app/) |
 | Zenodo | [10.5281/zenodo.24274628](https://doi.org/10.5281/zenodo.24274628) |
 
 ---
