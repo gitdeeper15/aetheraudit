@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherAudit — Verifiable Evidence and Accountability Infrastructure</title>
+    <meta name="description" content="Falsification-first investigation of audit, evidence, and responsibility in decentralized multi-agent systems. Phase 4 (undetermined).">
+    <meta name="author" content="Samir Baladi">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AetherAudit — Verifiable Evidence and Accountability Infrastructure">
+    <meta property="og:description" content="Falsification-first investigation of audit, evidence, and responsibility in decentralized multi-agent systems.">
+    <meta property="og:url" content="https://aetheraudit.netlify.app/">
+    <meta property="og:image" content="https://aetheraudit.netlify.app/assets/Fig1_Nine_Dimensions.png">
+    <link rel="canonical" href="https://aetheraudit.netlify.app/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <style>
+        :root{--paper:#fff;--paper-alt:#fbfbf8;--footer-bg:#fdfcf7;--ink:#10241a;--ink-soft:#4a6b5a;--line:#dcebe1;--accent:#198754;--accent-light:#20a366;--accent-soft:#e7f3ec;--code-bg:#f3f9f5;--ok:#2e7d32;--warn:#b26a00;--bad:#b3261e;--serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--mono:'JetBrains Mono','Fira Code','Courier New',monospace;--maxw:840px}
+        *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+        body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased}
+        a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}a:hover{color:var(--accent-light)}
+        .navbar{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:100}
+        .nav-container{max-width:var(--maxw);margin:0 auto;padding:1.15rem 1.5rem;display:flex;align-items:baseline;justify-content:space-between}
+        .logo{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--ink);text-decoration:none}
+        .logo span{color:var(--accent)}
+        .nav-links{display:flex;gap:1.75rem;list-style:none}
+        .nav-links a{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);text-decoration:none;text-transform:uppercase;letter-spacing:.08em}
+        .nav-links a:hover{color:var(--ink)}
+        .nav-links a.active{color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px}
+        main{max-width:var(--maxw);margin:0 auto;padding:3rem 1.5rem 4rem}
+        .hero{padding-bottom:2.5rem;border-bottom:1px solid var(--line);margin-bottom:2.5rem}
+        .hero .badge{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);margin-bottom:1.25rem;display:block}
+        .hero h1{font-family:var(--serif);font-size:2.6rem;font-weight:700;line-height:1.15;margin-bottom:.75rem;color:var(--accent)}
+        .hero .subtitle{font-style:italic;font-size:1.15rem;color:var(--ink-soft);margin-bottom:1rem}
+        .hero p{color:var(--ink-soft);font-size:1rem}
+        section{margin-bottom:2.5rem}
+        section h3{font-family:var(--mono);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+        section h4{font-family:var(--serif);font-size:1.15rem;font-weight:700;margin:1.5rem 0 .6rem;color:var(--ink)}
+        p{margin-bottom:1rem}
+        blockquote{border-left:3px solid var(--accent);padding:.5rem 1rem;margin:1.25rem 0;background:var(--accent-soft);font-style:italic;color:var(--ink)}
+        table{width:100%;border-collapse:collapse;font-size:.95rem;margin-bottom:1rem}
+        th,td{padding:.55rem .4rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+        th{font-family:var(--mono);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+        code{font-family:var(--mono)}
+        ul,ol{padding-inline-start:1.4rem;margin-bottom:1rem}
+        li{margin:.2rem 0}
+        .note{border-left:3px solid var(--accent);padding:.75rem 1rem;background:var(--accent-soft);font-size:.95rem;color:var(--ink-soft);margin:1.25rem 0}
+        .pill{display:inline-block;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:.1rem .5rem;border-radius:2px;border:1px solid var(--line);background:var(--paper-alt);color:var(--ink-soft)}
+        .pill.ok{color:var(--ok);border-color:#cfe3cf;background:#eef6ee}
+        .pill.warn{color:var(--warn);border-color:#f0dfc0;background:#fdf6ec}
+        .pill.bad{color:var(--bad);border-color:#eac7c3;background:#fbeeec}
+        .figure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0}
+        .figure-grid img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--paper-alt)}
+        .figure-grid .caption{font-size:.8rem;color:var(--ink-soft);margin-top:.4rem;line-height:1.4}
+        .footer{border-top:1px solid var(--line);background:var(--footer-bg);color:var(--ink);padding:2.5rem 1.5rem 1rem;margin-top:3rem}
+        .footer-container{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+        .footer-brand h3{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--accent);margin-bottom:.5rem}
+        .footer-brand p{font-size:.9rem;color:var(--ink-soft);line-height:1.6}
+        .footer-section h3{font-family:var(--mono);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.75rem}
+        .footer-section ul{list-style:none;padding:0;margin:0}
+        .footer-section li{margin:.3rem 0}
+        .footer-section a{font-size:.9rem;color:var(--ink);text-decoration:none}
+        .footer-section a:hover{color:var(--accent);text-decoration:underline}
+        .footer-bottom{max-width:var(--maxw);margin:0 auto;padding-top:1rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em}
+        @media (max-width:680px){body{font-size:16px}.nav-links{display:none}.hero h1{font-size:2rem}.footer-container{grid-template-columns:1fr;gap:1.5rem}.figure-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🛡️ <span>AetherAudit</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Research Repository · v1.0.0 · Phase 4 (Undetermined)</span>
+            <h1>🛡️ AetherAudit</h1>
+            <p class="subtitle">Verifiable Evidence and Accountability Infrastructure for Autonomous Agent Systems</p>
+            <p><em>A Falsification-First Investigation of Audit, Evidence, and Responsibility in Decentralized Multi-Agent Systems</em></p>
+        </div>
+
+        <section>
+            <h3>Status of this Repository</h3>
+            <blockquote>
+                <strong>Status: Architectural Investigation.</strong> This is a <strong>research repository</strong>, not a software repository. No implementation is planned unless the architectural investigation supports it.
+                <br><br>
+                <strong>Decision: (E) undetermined (interim).</strong>
+            </blockquote>
+            <p><em>"AetherAudit is a candidate, not a result."</em></p>
+        </section>
+
+        <section>
+            <h3>Overview</h3>
+            <p><strong>AetherAudit</strong> is the <strong>tenth project (candidate)</strong> of the Aether family. It investigates whether a decentralized audit gap genuinely exists between runtime monitoring (AetherRuntime), policy enforcement (AetherPolicy), and identity (AetherIdentity).</p>
+            <p><strong>AetherAudit is not a replacement for AetherIdentity</strong> (the eighth project) or <strong>AetherPolicy</strong> (the ninth project). Both remain candidates with unresolved independence.</p>
+            <p>The paper (v1.0.0) is published on Zenodo: <a href="https://doi.org/10.5281/zenodo.24274628">10.5281/zenodo.24274628</a>. Mirror on Figshare: <a href="https://doi.org/10.6084/m9.figshare.35023519">10.6084/m9.figshare.35023519</a>.</p>
+        </section>
+
+        <section>
+            <h3>Central Question</h3>
+            <blockquote>
+                How can operational evidence be produced, kept intact, and used to reconstruct what actually happened and attribute responsibility — in decentralized autonomous agent systems — independently of runtime monitoring and policy enforcement?
+            </blockquote>
+            <table>
+                <tr><th>Clause</th><th>Condition</th></tr>
+                <tr><td>(i) Not already covered by monitoring or policy</td><td>A-F1</td></tr>
+                <tr><td>(ii) Does not decompose into AetherRuntime + AetherGit</td><td>A-F2</td></tr>
+                <tr><td>(iii) No central audit authority</td><td>A-F3</td></tr>
+                <tr><td>(iv) Observable benefit</td><td>A-F4</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Five Functions (Initial Scope)</h3>
+            <table>
+                <tr><th>#</th><th>Function</th><th>Question</th></tr>
+                <tr><td>Fn1</td><td>Evidence Capture</td><td>How is evidence about an action, in its context, captured so that it can be examined later?</td></tr>
+                <tr><td>Fn2</td><td>Evidence Integrity</td><td>How is evidence integrity ensured, and how is tampering or deletion detected?</td></tr>
+                <tr><td>Fn3</td><td>Execution Reconstruction</td><td>How is the execution trace — actions, transformations, and delegations — rebuilt, including when records are incomplete?</td></tr>
+                <tr><td>Fn4</td><td>Responsibility Attribution</td><td>How is responsibility attributed to an agent, principal, or delegation chain in a defensible way?</td></tr>
+                <tr><td>Fn5</td><td>Audit Verification</td><td>How can an independent party verify evidence and issue an audit verdict without assuming trust in the auditor?</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Failure Conditions (A-F1 to A-F4)</h3>
+            <table>
+                <tr><th>ID</th><th>Claim under test</th><th>Status</th></tr>
+                <tr><td>A-F1</td><td>Non-redundancy</td><td><span class="pill ok">Not falsified</span></td></tr>
+                <tr><td>A-F2</td><td>Distinction from Runtime + Git</td><td><span class="pill warn">Most fragile</span></td></tr>
+                <tr><td>A-F3</td><td>Decentralizability</td><td><span class="pill ok">Not falsified</span></td></tr>
+                <tr><td>A-F4</td><td>Observable benefit</td><td><span class="pill bad">Untested</span></td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Decision (Phase 4)</h3>
+            <p><strong>AetherAudit is classified as (E) undetermined (interim).</strong></p>
+            <p>The evidence is insufficient to accept AetherAudit as an independent dimension, and insufficient to reject it. A test is needed to decide.</p>
+            <div class="note">
+                <strong>"Undetermined" is not a failure.</strong> It states that the evidence is insufficient to decide, and names what is missing.
+            </div>
+        </section>
+
+        <section>
+            <h3>What This Repository Does Not Claim</h3>
+            <ul>
+                <li>That AetherAudit is an independent architectural dimension.</li>
+                <li>That the five functions are complete, independent, or necessary.</li>
+                <li>That the boundaries with AetherRuntime, AetherPolicy, AetherIdentity, and the other dimensions are sufficient.</li>
+                <li>That the gap is genuine.</li>
+                <li>That implementation should begin.</li>
+                <li>Any observed benefit (A-F4 is untested).</li>
+                <li>Any causal effect.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Related Aether Projects</h3>
+            <table>
+                <tr><th>#</th><th>Project</th><th>Status</th><th>DOI</th></tr>
+                <tr><td>1</td><td>AetherGit</td><td>Foundational</td><td>10.5281/zenodo.23976986</td></tr>
+                <tr><td>2</td><td>AetherFlow</td><td>Foundational</td><td>10.5281/zenodo.23979129</td></tr>
+                <tr><td>3</td><td>AetherProof</td><td>Foundational</td><td>10.5281/zenodo.24013124</td></tr>
+                <tr><td>4</td><td>AetherMesh</td><td>Foundational</td><td>10.5281/zenodo.24038038</td></tr>
+                <tr><td>5</td><td>AetherGovern</td><td>Foundational</td><td>10.5281/zenodo.24054524</td></tr>
+                <tr><td>6</td><td>AetherRuntime</td><td>Foundational</td><td>10.5281/zenodo.24078477</td></tr>
+                <tr><td>7</td><td>AetherOrchestrate</td><td>Foundational</td><td>10.5281/zenodo.24095399</td></tr>
+                <tr><td>8</td><td>AetherIdentity</td><td>Candidate</td><td>10.5281/zenodo.24102739</td></tr>
+                <tr><td>9</td><td>AetherPolicy</td><td>Candidate</td><td>10.5281/zenodo.24160047</td></tr>
+                <tr><td>10</td><td><strong>AetherAudit</strong></td><td>Candidate</td><td>10.5281/zenodo.24274628</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Figures</h3>
+            <div class="figure-grid">
+                <div><img src="assets/Fig1_Nine_Dimensions.png" alt="Fig1"><div class="caption">Fig 1 — The nine dimensions of the Aether family, with AetherAudit as candidate #10</div></div>
+                <div><img src="assets/Fig2_Audit_Lifecycle.png" alt="Fig2"><div class="caption">Fig 2 — The AetherAudit lifecycle</div></div>
+                <div><img src="assets/Fig3_Audit_Functions.png" alt="Fig3"><div class="caption">Fig 3 — The five functions of AetherAudit (Fn1–Fn5)</div></div>
+                <div><img src="assets/Fig4_Boundaries.png" alt="Fig4"><div class="caption">Fig 4 — AetherAudit and its boundaries</div></div>
+                <div><img src="assets/Fig5_Falsification_Procedure.png" alt="Fig5"><div class="caption">Fig 5 — The falsification procedure (A-F1 to A-F4)</div></div>
+                <div><img src="assets/Fig6_Phase_Status.png" alt="Fig6"><div class="caption">Fig 6 — Phase status (paused at Phase 4)</div></div>
+                <div><img src="assets/Fig7_Decision_Outcomes.png" alt="Fig7"><div class="caption">Fig 7 — The five Phase 4 outcomes (A / R / E / F / D)</div></div>
+                <div><img src="assets/Fig8_Overlap_Matrix.png" alt="Fig8"><div class="caption">Fig 8 — Coverage matrix: five functions × existing dimensions</div></div>
+                <div><img src="assets/Fig9_Evaluation_Design.png" alt="Fig9"><div class="caption">Fig 9 — Evaluation design: scenarios × metrics × failure conditions</div></div>
+            </div>
+            <p style="font-size:.9rem;color:var(--ink-soft);margin-top:1rem">Figures 1–9 are described in the paper. Figures 7–9 are supplementary additions.</p>
+        </section>
+
+        <section>
+            <h3>Quick Links</h3>
+            <table>
+                <tr><th>Platform</th><th>Link</th></tr>
+                <tr><td>Zenodo</td><td><a href="https://doi.org/10.5281/zenodo.24274628">10.5281/zenodo.24274628</a></td></tr>
+                <tr><td>Figshare</td><td><a href="https://doi.org/10.6084/m9.figshare.35023519">10.6084/m9.figshare.35023519</a></td></tr>
+                <tr><td>GitHub</td><td><a href="https://github.com/gitdeeper15/aetheraudit">gitdeeper15/aetheraudit</a></td></tr>
+                <tr><td>GitLab</td><td><a href="https://gitlab.com/gitdeeper15/aetheraudit">gitlab.com/gitdeeper15/aetheraudit</a></td></tr>
+                <tr><td>Codeberg</td><td><a href="https://codeberg.org/gitdeeper15/aetheraudit">codeberg.org/gitdeeper15/aetheraudit</a></td></tr>
+                <tr><td>Bitbucket</td><td><a href="https://bitbucket.org/gitdeeper15/aetheraudit">bitbucket.org/gitdeeper15/aetheraudit</a></td></tr>
+                <tr><td>ORCID</td><td><a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a></td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>AetherAudit</h3>
+                <p>Verifiable Evidence and Accountability Infrastructure for Autonomous Agent Systems. A falsification-first investigation; the paper is a hypothesis, not a result.</p>
+                <p style="margin-top:1rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em">Version 1.0.0 · November 2026</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper15/aetheraudit">GitHub</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper15/aetheraudit">GitLab</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper15/aetheraudit">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper15/aetheraudit">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.5281/zenodo.24274628">Zenodo DOI</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.35023519">Figshare DOI</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 AetherAudit | Samir Baladi | CC-BY-4.0</p>
+        </div>
+    </footer>
+</body>
+</html>

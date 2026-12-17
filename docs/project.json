@@ -1,0 +1,10 @@
+{
+  "name": "AetherAudit",
+  "version": "1.0.0",
+  "description": "Verifiable Evidence and Accountability Infrastructure for Autonomous Agent Systems",
+  "homepage": "https://aetheraudit.netlify.app",
+  "repository": "https://github.com/gitdeeper15/aetheraudit",
+  "doi": "10.5281/zenodo.24274628",
+  "author": "Samir Baladi",
+  "license": "CC-BY-4.0"
+}
